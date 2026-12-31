@@ -16,7 +16,7 @@ Live showcase: **https://hushvoice-rosy.vercel.app/** (standalone demo: `/demo/`
 python -m http.server 4173 --directory site   # then open http://127.0.0.1:4173
 ```
 
-`vercel.json` points the deployment at `site/` with no build step and no environment variables. To regenerate the replay timeline from `dashboard/demo_feed.py`, run `python site/tools/build_demo_timeline.py` (needs numpy; uses `site/tools` and `dashboard/` only).
+`vercel.json` points the deployment at `site/` with no build step and no environment variables.
 
 ### Try the dashboard locally (no keys, camera, or models)
 
@@ -209,7 +209,7 @@ Component details and flags are in `call/README.md`, `dashboard/README.md`, `lip
 | `lipread/` | Live lip-reading engine |
 | `recorder/` | Camera + EMG recorder |
 | `rig/` | EMG firmware, reader, filters, signal check |
-| `site/` | Static interactive showcase and replay timeline builder |
+| `site/` | Static interactive showcase |
 | `svr/` | SVR-1 model, training, fine-tuning, preprocessing |
 | `tests/` | Tests |
 
