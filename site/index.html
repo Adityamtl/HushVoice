@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HushVoice — A voice returned, without a sound</title>
+  <meta name="description" content="HushVoice gives people who lost their voice box their own voice back on a phone call: silent lip reading, muscle signals, and a cloned voice. Explore the interactive prototype demo.">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="HushVoice home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="11" fill="currentColor"/>
+          <path d="M10 18h.01M14 13.5v9M18 9.5v17M22 13.5v9M26 18h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span>HushVoice</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#how">How it works</a>
+        <a href="#notes">Prototype notes</a>
+      </nav>
+      <a class="btn btn-small btn-dark header-cta" href="#demo">Try the demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Silent speech, spoken in your own voice</p>
+          <h1 id="hero-title">A voice returned,<br><span class="hl">without a sound.</span></h1>
+          <p class="lead">HushVoice gives people who lost their voice box their own voice back on a phone call. A webcam reads silent mouthing, four muscle sensors add context, and a cloned voice speaks every locked word aloud.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">
+              Try the interactive demo
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <ul class="hero-meta" aria-label="Demo details">
+            <li>Runs in your browser</li>
+            <li>No sign-up</li>
+            <li>Simulated sample call</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit art-orbit-a"></div>
+          <div class="art-orbit art-orbit-b"></div>
+
+          <div class="call-card">
+            <div class="call-top">
+              <span class="live-tag"><i></i> Live call</span>
+              <span class="call-time">00:41</span>
+            </div>
+            <div class="call-thread">
+              <div class="call-line caller">
+                <span class="who">Caller</span>
+                <p>So what would you order at a coffee shop?</p>
+              </div>
+              <div class="call-line speaker">
+                <span class="who">Speaker <em>· silent</em></span>
+                <p>I’d love a coffee with oat milk.</p>
+              </div>
+            </div>
+            <div class="call-voice">
+              <div class="wave" data-wave="28"></div>
+              <span>Speaking in a cloned voice</span>
+            </div>
+          </div>
+
+          <div class="float-chip chip-lock">
+            <i class="chip-dot chip-dot-green"></i>
+            <span>Word locked</span>
+            <b>coffee</b>
+          </div>
+          <div class="float-chip chip-repair">
+            <span>Claude fixed</span>
+            <s>pack</s>
+            <span class="arrow">→</span>
+            <b>bag</b>
+          </div>
+          <div class="float-chip chip-hidden">
+            <i class="chip-dot chip-dot-blue"></i>
+            <span>Face hidden — muscles carry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="hero-strip">
+          <div class="strip-item"><span class="strip-k">01</span><p><b>No sound needed.</b> Mouth the words silently.</p></div>
+          <div class="strip-item"><span class="strip-k">02</span><p><b>Two readers, one word.</b> Lips plus facial muscle signals.</p></div>
+          <div class="strip-item"><span class="strip-k">03</span><p><b>Their own voice.</b> Spoken into a real phone call.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive demo -->
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="pill pill-blue"><i></i> Interactive demo</span>
+          <h2 id="demo-title">Watch a silent call unfold.</h2>
+          <p>Play through a simulated phone call in the HushVoice dashboard. See words lock as the speaker mouths, watch Claude repair a look-alike, and see what happens when the readers are not sure.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="browser-bar">
+            <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="browser-title">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="currentColor"/><path d="M10 18h.01M14 13.5v9M18 9.5v17M22 13.5v9M26 18h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+              HushVoice <span>· live call dashboard</span>
+            </div>
+            <span class="demo-badge">Simulated demo</span>
+            <a class="open-full" href="demo/" target="_blank" rel="noopener">
+              Open full screen
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="demo-stage" id="demo-stage">
+            <iframe id="demo-frame" src="demo/?embed=1" title="HushVoice simulated live call dashboard" loading="lazy"></iframe>
+            <div class="demo-cover" id="demo-cover">
+              <div class="cover-inner">
+                <span class="cover-tag">Simulated demo</span>
+                <p>Loading the interactive call…</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-controls" aria-label="Demo playback controls">
+            <button class="ctrl-btn ctrl-main" id="demo-toggle" type="button" aria-label="Pause demo">
+              <svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 3h2.6v10H4.2zM9.2 3h2.6v10H9.2z" fill="currentColor"/></svg>
+              <svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+              <span id="demo-toggle-label">Play</span>
+            </button>
+            <button class="ctrl-btn ctrl-ghost" id="demo-restart" type="button">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.55M3 2.8v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Restart
+            </button>
+            <div class="scrub-wrap">
+              <div class="scrub-marks" id="scrub-marks" aria-hidden="true"></div>
+              <input class="scrub" id="demo-scrub" type="range" min="0" max="41.1" step="0.05" value="0" aria-label="Demo position">
+            </div>
+            <span class="demo-time" id="demo-time">0:00 / 0:41</span>
+            <span class="demo-chapter" id="demo-chapter">Incoming call</span>
+          </div>
+        </div>
+
+        <p class="demo-note">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.7v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          This is a scripted product simulation using sample data — not a live call, real patient, or medical device. No audio is played and no API keys are used.
+        </p>
+
+        <div class="watch-grid">
+          <article class="watch-card">
+            <span class="watch-ic camera">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h8a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 14 18H6a2.5 2.5 0 0 1-2.5-2.5zM16.5 10l4-2v8l-4-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Words lock as he mouths</h3>
+            <p>The lip reader and muscle reader score each word together. A bar under every word fills as confidence crosses the lock threshold.</p>
+          </article>
+          <article class="watch-card">
+            <span class="watch-ic claude">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14 8l5.5 2-5.5 2-2 5.5-2-5.5L4.5 10 10 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5 19.4 18l2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Claude fixes look-alikes</h3>
+            <p>“Pack” and “bag” look similar on the lips. Conversation context lets Claude spot the mismatch and repair the caption.</p>
+          </article>
+          <article class="watch-card">
+            <span class="watch-ic repeat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 0 1 11.4-4.3M18.5 3.5v4.2h-4.2M18.5 12a6.5 6.5 0 0 1-11.4 4.3M5.5 20.5v-4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Unsure? It asks to repeat</h3>
+            <p>When the readers are too close to call, HushVoice says “Please repeat” instead of guessing — nothing uncertain is spoken aloud.</p>
+          </article>
+          <article class="watch-card">
+            <span class="watch-ic emg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2.2-6 3.4 12 2.8-8 1.8 4H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Muscles carry when the face hides</h3>
+            <p>If the camera loses the mouth, the four facial muscle sensors keep decoding words the lips can no longer see.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how-section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill pill-green"><i></i> How it works</span>
+          <h2 id="how-title">From silence to speech,<br>word by word.</h2>
+          <p>Five parts run together on a local pipeline. Each one covers a different kind of ambiguity — and the dashboard shows which reader settled each word.</p>
+        </div>
+
+        <ol class="pipeline">
+          <li class="step step-camera">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h8a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 14 18H6a2.5 2.5 0 0 1-2.5-2.5zM16.5 10l4-2v8l-4-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3>Read the lips</h3>
+            <p>A webcam tracks the face and reads silent mouth shapes every 100 ms with MediaPipe and Auto-AVSR.</p>
+            <span class="step-tag">Camera · Lip reading</span>
+          </li>
+          <li class="step step-emg">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2.2-6 3.4 12 2.8-8 1.8 4H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3>Read the muscles</h3>
+            <p>Four EMG pads on the face feed SVR-1, adding effort and muscle cues that lips alone cannot show.</p>
+            <span class="step-tag">4-channel EMG · SVR-1</span>
+          </li>
+          <li class="step step-fusion">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M4 12h9M4 17h5M17 5v5M14.5 7.5h5M17 12v7M14.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <h3>Join the evidence</h3>
+            <p>Fusion weighs lip, muscle, and language-model candidates. A word locks only when the combined score clears the threshold.</p>
+            <span class="step-tag">Joint search · Word lock</span>
+          </li>
+          <li class="step step-claude">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14 8l5.5 2-5.5 2-2 5.5-2-5.5L4.5 10 10 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5 19.4 18l2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3>Repair with context</h3>
+            <p>Claude follows the conversation and flags look-alike slips. If uncertainty remains, the speaker is asked to repeat.</p>
+            <span class="step-tag">Claude · Caption repair</span>
+          </li>
+          <li class="step step-voice">
+            <div class="step-top">
+              <span class="step-num">05</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9 6.5v11M13 4v16M17 7.5v9M21 10v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <h3>Speak in their voice</h3>
+            <p>Locked words stream to Cartesia Sonic in a cloned voice, carried straight into a Twilio phone call.</p>
+            <span class="step-tag">Cartesia Sonic · Twilio</span>
+          </li>
+        </ol>
+
+        <div class="flow-band" aria-label="HushVoice pipeline summary">
+          <div class="flow-node camera"><span>Silent mouthing</span><b>Camera + EMG</b></div>
+          <svg class="flow-arrow" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h29M24 2.5 30 8l-6 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="flow-node fusion"><span>Evidence + context</span><b>Fusion + Claude</b></div>
+          <svg class="flow-arrow" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h29M24 2.5 30 8l-6 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="flow-node voice"><span>Locked words</span><b>Cloned voice</b></div>
+          <svg class="flow-arrow" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h29M24 2.5 30 8l-6 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="flow-node call"><span>Live call</span><b>Twilio</b></div>
+        </div>
+        <p class="flow-caption">A local bus moves messages between the parts at 15–20 Hz, while the dashboard listens in without touching the call.</p>
+      </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="section why-section" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <span class="pill pill-dark"><i></i> Design choices</span>
+          <h2 id="why-title">Quiet where it counts.<br>Clear when it matters.</h2>
+          <p>HushVoice is built around one person and one call, not around a transcript. The interface and the pipeline both try to earn every word before it is spoken.</p>
+          <a class="text-link" href="#demo">Replay the simulated call
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="why-cards">
+          <article class="why-card">
+            <span class="why-num">A</span>
+            <h3>Own voice, with permission</h3>
+            <p>The voice is an Instant Voice Clone made from a short sample of the speaker’s own recording. A clone is tied to one person’s identity and used only with their consent.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-num">B</span>
+            <h3>Nothing uncertain is spoken</h3>
+            <p>Only locked words reach the phone call. When the readers disagree too closely, HushVoice shows “Please repeat” and keeps the line silent.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-num">C</span>
+            <h3>Local-first by design</h3>
+            <p>The webcam, EMG signals, and models run on the laptop. API keys stay in a git-ignored local file, never in the browser or repository.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prototype notes -->
+    <section class="section notes-section" id="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <div class="notes-card">
+          <div class="notes-main">
+            <span class="pill pill-warm"><i></i> Prototype notes</span>
+            <h2 id="notes-title">What you are seeing.</h2>
+            <p>This page is a showcase for the HushVoice prototype. The interactive dashboard above replays a <b>scripted sample call</b> using the same interface as the live system. It is not connected to a live phone number, camera, or medical service.</p>
+            <p>The wider repository contains the realtime pipeline: lip reading, SVR-1 muscle decoding, fusion, Claude conversation assistance, Cartesia voice synthesis, Twilio call handling, and the monitoring dashboard. A full live demo needs local hardware, model files, and API keys.</p>
+          </div>
+          <div class="notes-side">
+            <div class="note-row"><span>Status</span><b>Research prototype</b></div>
+            <div class="note-row"><span>Demo data</span><b>Scripted sample</b></div>
+            <div class="note-row"><span>Medical device</span><b>No</b></div>
+            <div class="note-row"><span>Runs on</span><b>Static site</b></div>
+            <a class="btn btn-primary btn-wide" href="#demo">Back to the demo</a>
+          </div>
+        </div>
+        <div class="mission-band">
+          <svg class="mission-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="currentColor"/><path d="M10 18h.01M14 13.5v9M18 9.5v17M22 13.5v9M26 18h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+          <p><b>HushVoice</b> gives a voice back to people who lost their voice box.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand-footer" href="#top" aria-label="Back to top">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="currentColor"/><path d="M10 18h.01M14 13.5v9M18 9.5v17M22 13.5v9M26 18h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <span>HushVoice</span>
+      </a>
+      <p>Silent speech, spoken in your own voice.</p>
+      <p class="footer-fine">Prototype showcase · Not a medical device</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
