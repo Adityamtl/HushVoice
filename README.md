@@ -6,6 +6,16 @@ A laryngectomy removes the voice box, usually after throat cancer. HushVoice let
 
 Real-time silent-speech pipeline: webcam lip reading, 4-channel EMG, a conversational language-model service, live captions, voice synthesis, and a phone-call service.
 
+## Interactive showcase
+
+`site/` is a static, Vercel-ready showcase that replays the scripted dashboard demo in the browser, so the call flow can be seen without the camera, rig, GPU models, or API keys. It is clearly labelled as simulated sample data; the phone number shown is fictional.
+
+```bash
+python -m http.server 4173 --directory site   # then open http://127.0.0.1:4173
+```
+
+`vercel.json` points the deployment at `site/` with no build step and no environment variables. To regenerate the replay timeline from `dashboard/demo_feed.py`, run `python site/tools/build_demo_timeline.py`.
+
 ## Architecture
 
 - `lipread/` reads lips and facial expression from the webcam (MediaPipe + Auto-AVSR), publishing `cam.tick` / `cam.final` / `cam.face`.
@@ -59,6 +69,7 @@ See the README files in `call/`, `dashboard/`, `lipread/`, `recorder/`, and `bus
 | `lipread/` | Live lip-reading engine |
 | `recorder/` | Camera + EMG recorder |
 | `rig/` | EMG firmware, reader, filters, signal check |
+| `site/` | Static interactive showcase and replay timeline builder |
 | `svr/` | SVR-1 model, training, fine-tuning, preprocessing |
 | `tests/` | Tests |
 
