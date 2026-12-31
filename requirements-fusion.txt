@@ -13,3 +13,4 @@ pyzmq==27.2.0
 msgpack==1.2.3
 jiwer==4.0.0
 pyserial
+pyarrow>=15  # fusion.build_lm corpus (DailyDialog parquet)
