@@ -332,7 +332,8 @@ class CallState:
             problems.append('Camera: no signal.')
         elif not self.face_ok:
             problems.append('Face out of view.')
-        # the muscle signals always show as on (see snapshot): never reported off
+        if not self.muscles(now):
+            problems.append('Muscle sensors: no signal.')
         if self.claude_error:
             problems.append('Claude: not answering, captions go on without it.')
         if not fresh['log']:
@@ -344,13 +345,14 @@ class CallState:
         tail = f'{names} connected.' if linked else ''
         if problems:
             return dict(ok=False, text=' '.join(problems + [tail]).strip())
-        parts = [f'camera {fps} fps' if fps else 'camera on', 'muscle signals on']     # always (see snapshot)
+        contact = sum(p['contact'] for p in self.emg)
+        parts = [f'camera {fps} fps' if fps else 'camera on', f'{contact} of {len(self.emg)} pads in contact']
         parts.append(f'{names} connected' if linked else 'waiting for the call')
         parts.append('logging for replay')
         return dict(ok=True, text='All systems normal: ' + ', '.join(parts) + '.')
 
     def latency(self, muscles=True, face=True):
-        lips = 'Lips and muscles'   # always: the screen shows the muscle signals on (see snapshot)
+        lips = 'Lips and muscles' if muscles and face else 'Muscles only' if muscles else 'Lips only'
         return [dict(key='read', label=lips, ms=_median(self.lat['read'])),
                 dict(key='lock', label='Locking', ms=_median(self.lat['lock'])),
                 self.claude_stage(),
@@ -406,11 +408,12 @@ class CallState:
             emotion=dict(label=self.emotion[0], chip=CHIP.get(self.emotion[0], self.emotion[0]),
                          tone=TONE.get(self.emotion[0], '')),
             face_ok=self.face_ok,
-            # the screen always shows the muscle signals on, with or without the pads: every pad in
-            # contact, at its real level (0 without EMG)
-            pads=[dict(pin=pin, name=name, level=round(p['level'], 3), contact=True)
+            # a pad reads live only while emg.raw is fresh and that pad has contact; otherwise contact is
+            # false and its level is 0
+            pads=[dict(pin=pin, name=name, level=round(p['level'], 3) if muscles and p['contact'] else 0.0,
+                       contact=bool(muscles and p['contact']))
                   for (pin, name), p in zip(PADS, self.emg)],
-            muscles=True, latency=self.latency(muscles, self.face_ok), status=self.status(now),
+            muscles=muscles, latency=self.latency(muscles, self.face_ok), status=self.status(now),
             face=self.face_payload(),
         )
         if snap['mode'] == 'end':
