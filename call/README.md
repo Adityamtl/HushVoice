@@ -27,17 +27,19 @@ flowchart LR
 
 ## Setup
 
-1. Environment:
-   `uv venv --python 3.11 venv-call && uv pip install --python venv-call/bin/python -r requirements-call.txt`
-2. Keys: copy `call/.env.example` to `call/keys.env`, then fill in `CARTESIA_API_KEY`, `CARTESIA_VOICE_ID`,
-   the Twilio account SID, auth token and number.
+1. Environment (in `$RECLAIM_WORKDIR`, the folder that holds the virtualenvs and data):
+   `uv venv --python 3.11 "$RECLAIM_WORKDIR/venv-call" && uv pip install --python "$RECLAIM_WORKDIR/venv-call/bin/python" -r requirements-call.txt`
+2. Keys: copy `call/.env.example` to `call/keys.env`, then fill in `ANTHROPIC_API_KEY`, `CARTESIA_API_KEY`,
+   `CARTESIA_VOICE_ID` (or create it with `python -m call.clone_voice sample.wav --write`), the Twilio account SID,
+   auth token and number. `demo.launch` needs all six; standalone `call.server` only needs the Cartesia and Twilio ones.
 3. Public HTTPS tunnel to `PORT` (default 8787), e.g. `cloudflared tunnel --url http://127.0.0.1:8787` or ngrok;
    put its host in `PUBLIC_HOST`.
 4. Run:
    - Outbound call: `venv-call/bin/python -m call.server --dial +14155550142`
    - Inbound call: point the number's voice webhook at `https://PUBLIC_HOST/twiml` (POST), then
      `venv-call/bin/python -m call.server`
-5. Tests (no network, fake Cartesia and Twilio): `venv-call/bin/python -m pytest tests/call -q -c tests/call/pytest.ini`
+5. Tests (no network, fake Cartesia and Twilio): `venv-call/bin/python -m pytest tests/call -q` (the root `pytest.ini` sets
+   `asyncio_mode = auto`).
 
 ## Bus
 
