@@ -349,13 +349,15 @@ class Launcher:
             if not ok:
                 problems.append(what)
 
-        missing = [k for k in NEEDED_KEYS if not self.keys.get(k)]
+        needed = [k for k in NEEDED_KEYS if not (a.no_claude and k == 'ANTHROPIC_API_KEY')]
+        missing = [k for k in needed if not self.keys.get(k)]
         check(KEYS.exists() and not missing, 'keys in call/keys.env',
               f'missing {", ".join(missing) or "the file"} (fill it in; never commit it)')
         venvs = ['venv-call'] + ([] if a.rehearse else ['venv-live']) + ['venv-svr']
         for v in venvs:
             check(venv_python(self.work, v).exists(), f'{v} in {self.work}',
-                  'create it (see README.md, one-time setup), or set RECLAIM_WORKDIR')
+                  'create it (see README.md, Run locally), or set RECLAIM_WORKDIR')
+        self.check_assets(check)
         ports = [port_of(x) for x in self.ep.values()] + [self.call_port, self.dash_port]
         busy = [p for p in ports if not port_free(p)]
         check(not busy, 'ports free', f'{busy} in use: close the other HushVoice window, or restart the laptop')
@@ -380,6 +382,28 @@ class Launcher:
                 say('the laptop is charging: unplug the charger before the pads go on skin (no USB isolator)', False)
                 problems.append('charger')
         return not problems
+
+    def check_assets(self, check):
+        """Model and data files the parts load at startup, under the workdir (none are shipped in the repo)."""
+        lipflow = self.work / 'third_party' / 'lipflow'
+        models = lipflow / 'models'
+        spm = [self.work / 'third_party' / 'auto_avsr' / 'spm' / 'unigram' / 'unigram5000.model',
+               models / 'lm' / 'unigram5000.model']
+        check(lipflow.is_dir(), 'third_party/lipflow', 'run: bash lipread/setup.sh (Git Bash on Windows)')
+        check((lipflow / 'lipflow' / 'unigram5000_units.txt').exists() and any(p.exists() for p in spm),
+              'camera token units + SentencePiece model', 'run: bash lipread/setup.sh')
+        if not self.args.rehearse:
+            camera_models = ['face_landmarker.task', 'vsr/model.json', 'vsr/model.pth', 'lm/model.json', 'lm/model.pth']
+            check(all((models / p).exists() for p in camera_models), 'camera model weights',
+                  'run: bash lipread/setup.sh (downloads Auto-AVSR, the subword LM and FaceLandmarker)')
+        check((self.work / 'data' / 'lm' / 'conversational.binary').exists(), 'data/lm/conversational.binary',
+              'build it (python -m fusion.build_lm download, corpus, build) or copy an existing build; see README.md')
+        check((self.work / 'data' / 'lexicon' / 'cmudict.dict').exists(), 'data/lexicon/cmudict.dict',
+              'download CMUdict into data/lexicon/ (see README.md, Run locally)')
+        if not (self.args.no_emg or self.args.rehearse):
+            check((self.work / 'checkpoints' / 'W_s12_svr1_4ch' / 'model.pt').exists(),
+                  'checkpoints/W_s12_svr1_4ch/model.pt',
+                  'supply a trained SVR-1 checkpoint (see README.md, Run locally), or run with --no-emg')
 
     def face_adapter(self):
         return self.work / 'data' / 'face_adapter' / 'speaker.pth'
@@ -733,7 +757,7 @@ def main(argv=None):
         say('pre-flight passed' if ok else 'pre-flight failed: fix the lines marked FAIL, then run again', ok)
         return 0 if ok else 1
     if not (args.no_emg or args.rehearse or args.yes):
-        answer = input('Pads on and signal check done (.claude/skills/signal-check)? [Y/n] ').strip().lower()
+        answer = input('Pads on and signal check done (rig/signal_check.py)? [Y/n] ').strip().lower()
         if answer not in ('', 'y', 'yes'):
             say('run the signal check first, then start again', False)
             return 1
