@@ -6,6 +6,12 @@ A laryngectomy removes the voice box, usually after throat cancer. HushVoice let
 
 Real-time silent-speech pipeline: webcam lip reading, 4-channel EMG, a conversational language-model service, live captions, voice synthesis, and a phone-call service.
 
+## Demo video
+
+[![Watch the HushVoice demo](https://img.youtube.com/vi/sW5tVt8Y3b8/maxresdefault.jpg)](https://youtu.be/sW5tVt8Y3b8)
+
+[Watch the HushVoice demo on YouTube](https://youtu.be/sW5tVt8Y3b8) — a recorded walkthrough of the interactive showcase.
+
 ## Interactive showcase
 
 Live showcase: **https://hushvoice-rosy.vercel.app/** (standalone demo: `/demo/`). It needs no API keys, camera, rig, or model files, and clearly labels the call as simulated sample data with a fictional phone number.
