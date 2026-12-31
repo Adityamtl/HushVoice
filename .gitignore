@@ -41,3 +41,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Local video renders (see video/ and site/ for the deployed showcase)
+video/
