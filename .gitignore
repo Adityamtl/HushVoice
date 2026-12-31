@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv*/
+rig/.venv/
+
+# Secrets and local config
+call/keys.env
+call/.env
+.env
+*.pem
+
+# Runtime data, caches and outputs
+logs/
+recordings/
+data/
+checkpoints/
+third_party/
+results/
+baseline_gaddy/
+*.log
+*.npy
+*.pth
+*.pt
+*.wav
+*.mp4
+*.mov
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
